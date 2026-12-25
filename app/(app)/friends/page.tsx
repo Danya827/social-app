@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { acceptRequest, addFriend, rejectRequest } from "./actions";
@@ -128,7 +129,10 @@ export default async function FriendsPage({
             ) : (
               <ul className="divide-y">
                 {accepted.map((f) => (
-                  <li key={f.id} className="py-2">{name(otherId(f))}</li>
+                  <li key={f.id} className={row}>
+                    <span className="truncate">{name(otherId(f))}</span>
+                    <Link href={`/chat/${otherId(f)}`} className={outline}>Написать</Link>
+                  </li>
                 ))}
               </ul>
             )}
