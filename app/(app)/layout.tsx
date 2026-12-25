@@ -1,4 +1,5 @@
 import { revalidatePath } from "next/cache";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -23,9 +24,13 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <span className="truncate font-semibold">
           {profile?.display_name || profile?.username || user.email}
         </span>
-        <form action={signOut}>
-          <button className="rounded border px-3 py-1">Выйти</button>
-        </form>
+        <div className="flex shrink-0 items-center gap-3">
+          <Link href="/friends" className="underline">Друзья</Link>
+          <Link href="/chats" className="underline">Сообщения</Link>
+          <form action={signOut}>
+            <button className="rounded border px-3 py-1">Выйти</button>
+          </form>
+        </div>
       </header>
       <main className="mx-auto max-w-xl p-4">{children}</main>
     </>
