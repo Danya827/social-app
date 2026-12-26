@@ -62,25 +62,31 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   ];
 
   return (
-    <main className="mx-auto max-w-sm p-6">
-      <h1 className="mb-6 text-2xl font-bold">{isRegister ? "Регистрация" : "Вход"}</h1>
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-        {fields.map((f) => (
-          <label key={f.name} className="block">
-            {f.label}
-            <input {...register(f.name)} type={f.type} autoComplete={f.auto}
-              className="mt-1 w-full rounded border border-gray-400 p-2" />
-            {errors[f.name] && <span role="alert" className="text-sm text-red-600">{errors[f.name]?.message}</span>}
-          </label>
-        ))}
-        {message && <p role="alert">{message}</p>}
-        <button disabled={isSubmitting} className="w-full rounded bg-blue-700 p-2 text-white disabled:opacity-50">
-          {isRegister ? "Зарегистрироваться" : "Войти"}
-        </button>
-      </form>
-      <Link href={isRegister ? "/login" : "/register"} className="mt-4 inline-block underline">
-        {isRegister ? "У меня уже есть аккаунт" : "Создать аккаунт"}
-      </Link>
+    <main className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="w-full max-w-sm rounded-2xl border border-gray-100 bg-white p-6 shadow-lg sm:p-8">
+        <h1 className="mb-6 text-center text-2xl font-bold text-gray-900">
+          {isRegister ? "Регистрация" : "Вход"}
+        </h1>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+          {fields.map((f) => (
+            <label key={f.name} className="block text-sm font-medium text-gray-700">
+              {f.label}
+              <input {...register(f.name)} type={f.type} autoComplete={f.auto}
+                className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-base font-normal text-gray-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-200" />
+              {errors[f.name] && <span role="alert" className="mt-1 block font-normal text-red-600">{errors[f.name]?.message}</span>}
+            </label>
+          ))}
+          {message && <p role="alert" className="rounded-lg bg-gray-100 p-3 text-sm text-gray-800">{message}</p>}
+          <button disabled={isSubmitting}
+            className="w-full rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white transition hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-300 disabled:opacity-50">
+            {isRegister ? "Зарегистрироваться" : "Войти"}
+          </button>
+        </form>
+        <Link href={isRegister ? "/login" : "/register"}
+          className="mt-4 block text-center text-sm text-blue-600 hover:underline">
+          {isRegister ? "У меня уже есть аккаунт" : "Создать аккаунт"}
+        </Link>
+      </div>
     </main>
   );
 }
