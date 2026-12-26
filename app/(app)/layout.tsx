@@ -28,9 +28,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
               {profile?.display_name || profile?.username || user.email}
             </p>
           </div>
-          <nav className="order-3 flex w-full gap-2 sm:order-2 sm:w-auto">
+          <nav className="order-3 flex w-full gap-1 sm:order-2 sm:w-auto">
             <Link href="/friends" className="rounded-lg px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100">Друзья</Link>
             <Link href="/chats" className="rounded-lg px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100">Сообщения</Link>
+            <Link href="/profile" className="rounded-lg px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100">Профиль</Link>
           </nav>
           <form action={signOut} className="order-2 shrink-0 sm:order-3">
             <button className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
