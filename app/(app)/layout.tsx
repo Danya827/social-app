@@ -19,20 +19,27 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     .from("profiles").select("username, display_name").eq("id", user.id).maybeSingle();
 
   return (
-    <>
-      <header className="flex items-center justify-between gap-4 border-b p-4">
-        <span className="truncate font-semibold">
-          {profile?.display_name || profile?.username || user.email}
-        </span>
-        <div className="flex shrink-0 items-center gap-3">
-          <Link href="/friends" className="underline">Друзья</Link>
-          <Link href="/chats" className="underline">Сообщения</Link>
-          <form action={signOut}>
-            <button className="rounded border px-3 py-1">Выйти</button>
+    <div className="min-h-screen bg-gray-50">
+      <header className="border-b border-gray-200 bg-white shadow-sm">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+          <div className="order-1 mr-auto min-w-0 flex-1">
+            <p className="text-lg font-bold text-blue-600">Соцсеть</p>
+            <p className="truncate text-xs text-gray-500">
+              {profile?.display_name || profile?.username || user.email}
+            </p>
+          </div>
+          <nav className="order-3 flex w-full gap-2 sm:order-2 sm:w-auto">
+            <Link href="/friends" className="rounded-lg px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100">Друзья</Link>
+            <Link href="/chats" className="rounded-lg px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-100">Сообщения</Link>
+          </nav>
+          <form action={signOut} className="order-2 shrink-0 sm:order-3">
+            <button className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">
+              Выйти
+            </button>
           </form>
         </div>
       </header>
       <main className="mx-auto max-w-xl p-4">{children}</main>
-    </>
+    </div>
   );
 }
